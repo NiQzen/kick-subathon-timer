@@ -1,0 +1,9 @@
+# Kullanıcı verisi (ayarlar, sayaç durumu, anahtarlar, log)
+veri/
+# Paketleme çıktıları
+dagitim/
+KickSubathonTimer.exe
+araclar/uygulama/ikon.ico
+node_modules/
+# Panelin ayrı tarayıcı profili (uygulama oluşturur)
+panel-tarayici/

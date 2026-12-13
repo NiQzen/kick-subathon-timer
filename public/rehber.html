@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kick Subathon Timer — Kullanım Rehberi</title>
+<!-- Bu dosya hem zip'in içinde çift tıklanarak hem de panelden (/rehber) açılır: dış kaynak kullanmamalı. -->
+<style>
+  :root { --bg: #0b0e11; --kart: #151a1f; --kenar: #242c34; --yazi: #e6edf3; --soluk: #9aa5b1; --yesil: #53fc18; --sari: #ffcc4d; --gri: #8b97a3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--yazi); font: 16px/1.65 'Segoe UI', system-ui, sans-serif; }
+  .kap { max-width: 860px; margin: 0 auto; padding: 32px 20px 80px; }
+  h1 { font-size: 30px; margin: 0 0 4px; } h1 span { color: var(--yesil); }
+  .alt { color: var(--soluk); margin: 0 0 24px; }
+  nav { background: var(--kart); border: 1px solid var(--kenar); border-radius: 10px; padding: 14px 18px; margin-bottom: 12px; }
+  nav ol { margin: 6px 0 0; padding-left: 22px; columns: 2; column-gap: 32px; }
+  nav a { color: var(--yazi); text-decoration: none; } nav a:hover { color: var(--yesil); }
+  a { color: var(--yesil); }
+  section { margin-top: 40px; }
+  h2 { font-size: 22px; border-bottom: 1px solid var(--kenar); padding-bottom: 6px; scroll-margin-top: 12px; }
+  h3 { font-size: 17px; margin: 22px 0 6px; color: var(--yesil); }
+  code { background: #1c232a; padding: 1px 6px; border-radius: 5px; font: 14px Consolas, monospace; white-space: nowrap; }
+  kbd { border: 1px solid var(--kenar); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font: 13px Consolas, monospace; background: #1c232a; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 15px; }
+  th, td { border: 1px solid var(--kenar); padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--kart); font-weight: 600; }
+  .not { background: var(--kart); border-left: 3px solid var(--yesil); padding: 10px 14px; border-radius: 6px; margin: 14px 0; }
+  .not.uyari { border-left-color: var(--sari); }
+  .nokta { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin: 0 4px 0 2px; }
+  .nokta.yesil { background: var(--yesil); } .nokta.sari { background: var(--sari); } .nokta.gri { background: var(--gri); }
+  dt { font-weight: 600; margin-top: 16px; } dd { margin: 3px 0 0; color: #c9d3dc; }
+  footer { margin-top: 48px; color: var(--soluk); font-size: 14px; border-top: 1px solid var(--kenar); padding-top: 12px; }
+  @media (max-width: 600px) { nav ol { columns: 1; } h1 { font-size: 25px; } }
+  @media print {
+    :root { --bg: #fff; --kart: #f3f3f3; --kenar: #ccc; --yazi: #111; --soluk: #555; --yesil: #1a7f00; }
+    code, kbd { background: #eee; } dd { color: #333; } nav { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="kap">
+<h1>Kick <span>Subathon</span> Timer</h1>
+<p class="alt">Kullanım rehberi: her bölüm ne işe yarar, nasıl kullanılır.</p>
+
+<nav>
+  <b>İçindekiler</b>
+  <ol>
+    <li><a href="#kurulum">İlk açılış</a></li>
+    <li><a href="#uygulama">Uygulama ve saat yanındaki simge</a></li>
+    <li><a href="#duzen">Panelin düzeni</a></li>
+    <li><a href="#sondestek">Son destekçi (küfürlü isimler)</a></li>
+    <li><a href="#sayac">Sayaç</a></li>
+    <li><a href="#kurallar">Süre Kuralları</a></li>
+    <li><a href="#komutlar">Chat Komutları</a></li>
+    <li><a href="#test">Test</a></li>
+    <li><a href="#kick">Kick Bağlantısı</a></li>
+    <li><a href="#obs">OBS Katmanı</a></li>
+    <li><a href="#gorunum">Katman Görünümü</a></li>
+    <li><a href="#bagis">Bağış Siteleri (Bynogame)</a></li>
+    <li><a href="#webhook">Dış Bağış Sistemleri</a></li>
+    <li><a href="#gecmis">Son Eklenenler ve Günlük</a></li>
+    <li><a href="#akis">Örnek yayın akışı</a></li>
+    <li><a href="#sorun">Sorun olursa</a></li>
+  </ol>
+</nav>
+
+<section id="kurulum">
+<h2>1. İlk açılış</h2>
+<p>Node.js ya da başka bir şey kurmana gerek yok; gereken her şey programın içinde.</p>
+<ol>
+  <li><b>KickSubathonTimer-Kurulum.exe</b> dosyasına çift tıkla.</li>
+  <li>Windows <i>“Bilgisayarınız korundu”</i> derse <b>Ek bilgi</b> → <b>Yine de çalıştır</b>'a bas. Program imzasız olduğu için bu uyarı çıkar.</li>
+  <li><b>Kur</b>'a bas. Program kurulur ve açılır. Masaüstünde ve Başlat menüsünde <b>Kick Subathon Timer</b> simgesi olur.</li>
+  <li>Kontrol paneli kendi penceresinde açılır, saatin yanında yeşil bir kronometre simgesi belirir. Siyah pencere açılmaz.</li>
+</ol>
+<h3>Güncelleme ve kaldırma</h3>
+<ul>
+  <li><b>Güncellemek için</b> yeni gelen Kurulum.exe'yi çalıştırıp <b>Güncelle</b>'ye bas. Program açıksa kendisi kapatır; ayarların, komutların ve sayaç olduğu gibi kalır.</li>
+  <li><b>Kaldırmak için</b> Windows Ayarlar → Uygulamalar → <b>Kick Subathon Timer</b> → Kaldır.</li>
+  <li><b>Kurulum yapmadan kullanmak istersen</b> zip sürümünü sağ tıklayıp <b>Tümünü ayıkla</b> de, çıkan klasördeki <b>KickSubathonTimer</b> uygulamasını aç.</li>
+</ul>
+<p>Sonra sırayla: <a href="#kick">Kick bağlantısını kur</a>, <a href="#obs">sayacı OBS'e ekle</a>, Bynogame kullanıyorsan <a href="#bagis">bağış sitesi anahtarını gir</a>.</p>
+</section>
+
+<section id="uygulama">
+<h2>2. Uygulama ve saat yanındaki simge</h2>
+<p>Program açıkken saatin yanında yeşil kronometre simgesi durur. Sayacın çalıştığını bu simgeden anlarsın.</p>
+<ul>
+  <li><b>Paneli küçültünce (—) görev çubuğundan kalkar</b> ve saatin yanındaki simgeye gizlenir; masaüstünde yer kaplamaz.</li>
+  <li><b>Paneli ✕ ile kapatınca</b> program “tamamen kapatılsın mı?” diye sorar. <b>Hayır</b> dersen sayaç arka planda çalışmaya devam eder; <b>Evet</b> dersen program kapanır.</li>
+  <li>Simgeye <b>tıklayınca</b> panel geri gelir. Uygulamayı yeniden açmak da aynı işi yapar.</li>
+  <li>Simgenin <b>üstüne gelince</b> kalan süre ve Kick bağlantısının durumu görünür.</li>
+</ul>
+<p>Simgeye <b>sağ tıklayınca</b> açılan menü:</p>
+<table>
+  <tr><th>Kontrol panelini aç</th><td>Paneli açar ya da öne getirir.</td></tr>
+  <tr><th>OBS adresini kopyala</th><td>OBS'e eklenecek sayaç adresini kopyalar.</td></tr>
+  <tr><th>Masaüstüne kısayol ekle</th><td>Masaüstüne program simgesi koyar.</td></tr>
+  <tr><th>Günlük dosyasını aç</th><td>Programın kaydını Not Defteri'nde açar. Sorun bildirirken bunu gönder.</td></tr>
+  <tr><th>Yeniden başlat</th><td>Bir şey takılırsa ya da güncellemeden sonra kullan. Süre kaybolmaz.</td></tr>
+  <tr><th>Kapat</th><td>Programı tamamen kapatır. Kapalıyken bağış, abone ve Kicks sayılmaz.</td></tr>
+</table>
+<div class="not">Sayaç çalışırken programı kapatırsan süre bir saat gibi akmaya devam eder; tekrar açınca doğru kalan süreyi gösterir. Ama program kapalıyken gelen bağışlar sayılmaz. <b>Yayın boyunca program açık kalmalı.</b></div>
+<p>Panelin sağ üstündeki nokta Kick bağlantısını gösterir: <span class="nokta yesil"></span>yeşil bağlı, <span class="nokta sari"></span>sarı bağlanıyor ya da bağlantı koptu, <span class="nokta gri"></span>gri kanal girilmemiş.</p>
+</section>
+
+<section id="duzen">
+<h2>Panelin düzeni</h2>
+<p>Panel dört sayfadan oluşur; soldaki menüden geçilir: <b>Pano</b> (sayaç, istatistik, son destekçi, son eklenenler, test, günlük), <b>Kurallar ve Komutlar</b>, <b>Bağlantılar</b>, <b>OBS ve Görünüm</b>. Sol altta kalan süre ve bağlantı durumları her sayfada görünür.</p>
+<ul>
+  <li><b>Kartların yerini ve boyutunu değiştirmek için</b> sağ üstteki <b>Düzeni değiştir</b>'e bas. Kartı başlığından tutup sürükle; sağ alt köşesinden tutup genişlet, daralt ya da uzat. Köşeye çift tıklarsan yükseklik içeriğe göre olur. Bitince <b>Bitti</b>'ye bas.</li>
+  <li>Düzen kendiliğinden kaydedilir; program kapanıp açılsa da kalır. <b>Varsayılan düzen</b> her şeyi ilk haline döndürür.</li>
+  <li>Panel OBS'in içine yerleştirilmiş gibi dar bir alandaysa kartlar alt alta dizilir.</li>
+</ul>
+</section>
+
+<section id="sondestek">
+<h2>Son destekçi (küfürlü isimler)</h2>
+<p>Pano'daki <b>Son destekçi</b> kartı OBS'te görünen “Son destek” adını gösterir.</p>
+<ul>
+  <li><b>Adı değiştirmek:</b> kutuya yeni adı yazıp <b>Değiştir</b>'e bas ya da <b>Anonim yap</b>. Moderatörler sohbetten de yapabilir: <code>!isim Yeni Ad</code> (tek başına <code>!isim</code> yazılırsa “Anonim” olur). OBS'te hemen değişir.</li>
+  <li><b>Otomatik filtre:</b> yasaklı kelimeleri virgülle yaz ve <b>Filtreyi kaydet</b>. Bu kelimeleri içeren isimler (araya nokta, boşluk konsa bile) ekranda kendiliğinden “Anonim” görünür. Asıl ad sadece panelde görünür, yayına çıkmaz.</li>
+  <li>Komutun adı Kurallar ve Komutlar sayfasından değiştirilebilir (tür: “Destekçi adı değiştirir”).</li>
+</ul>
+</section>
+
+<section id="sayac">
+<h2>3. Sayaç</h2>
+<p>Sayacı elle yönettiğin bölüm.</p>
+<table>
+  <tr><th>Başlat / Duraklat</th><td>Yayına başlarken <b>Başlat</b>'a bas. Duraklatınca süre durur, ama gelen bağışlar yine eklenir.</td></tr>
+  <tr><th>Sıfırla</th><td>Süreyi “Başlangıç süresi”ne döndürür, istatistikleri ve geçmişi siler. Basınca onay sorar. Subathon'a başlamadan önce bir kez bas.</td></tr>
+  <tr><th>-10 dk … +1 saat</th><td>Hızlı düzeltme düğmeleri.</td></tr>
+  <tr><th>Süreyi tam olarak ayarla</th><td>Kalan süreyi yazdığın dakikaya getirir. Örneğin 180 yazarsan 3 saat olur.</td></tr>
+  <tr><th>Tarih ve saate göre ayarla</th><td><b>Yayın başlangıcı</b> ve <b>Sayaç bitişi</b>ni seçip <b>Planla</b>'ya bas. Örneğin 10.12.2026 19:10 başlangıç, 19:40 bitiş (ya da <b>30 dk</b> düğmesi): sayaç 30:00'da bekler, 19:10'da kendiliğinden başlar, 19:40'ta biter. Beklerken gelen bağışlar bitişi uzatır. Başlangıç boşsa sayaç hemen çalışır ve tam bitiş saatinde biter. Plan, <b>Planı iptal et</b>, <b>Şimdi başlat</b> ya da <b>Sıfırla</b> ile iptal olur. Başlangıç saatinde program açık olmalı; geç açılırsa sayaç yine planlanan saatte biter.</td></tr>
+  <tr><th>Alttaki dört kutu</th><td>Toplam TL bağış, abone, Kicks ve eklenen toplam süre. Kuralın altında kalıp süre eklemeyen bağışlar da toplama girer.</td></tr>
+</table>
+<div class="not uyari"><b>Süre bitince</b> sayaç durur ve OBS'te “SÜRE DOLDU!” yazar. Sonradan gelen bağışlar süre ekler ama sayaç kendiliğinden başlamaz; devam etmek için <b>Başlat</b>'a bas.</div>
+</section>
+
+<section id="kurallar">
+<h2>4. Süre Kuralları</h2>
+<p>Neyin kaç dakika eklediğini belirler. Üç kural var: <b>TL bağış</b>, <b>abonelik</b> ve <b>Kicks</b>. Varsayılan: 200 TL = 10 dk, 1 abone = 10 dk, 500 Kicks = 10 dk.</p>
+<ul>
+  <li>Soldaki kutucuğun işaretini kaldırırsan o kural süre eklemez.</li>
+  <li>Her kuralın altında örnek hesaplar yazar; değerleri değiştirdikçe güncellenir.</li>
+</ul>
+<h3>Kuraldaki miktardan az ya da fazla gelirse</h3>
+<p>Kural 200 TL = 10 dk iken:</p>
+<table>
+  <tr><th>Seçenek</th><th>100 TL</th><th>300 TL</th><th>1000 TL</th></tr>
+  <tr><td><b>Alt sınır</b> (varsayılan): kuralın altındakiler süre eklemez, üstündekiler orantılı sayılır</td><td>süre eklemez</td><td>15 dk</td><td>50 dk</td></tr>
+  <tr><td><b>Tam katlar</b>: sadece kuraldaki miktarın tam katları sayılır</td><td>süre eklemez</td><td>10 dk</td><td>50 dk</td></tr>
+  <tr><td><b>Orantılı</b>: her miktar sayılır</td><td>5 dk</td><td>15 dk</td><td>50 dk</td></tr>
+</table>
+<p>Bu seçim Kick'ten, bağış sitelerinden ve chat komutlarından gelen her şey için geçerlidir.</p>
+<h3>Diğer ayarlar</h3>
+<ul>
+  <li><b>Başlangıç süresi:</b> <b>Sıfırla</b>'ya basınca sayacın başlayacağı süre. Değiştirdikten sonra Sıfırla'ya basmadıkça sayaç değişmez.</li>
+  <li><b>Sayaç üst sınırı:</b> Sayaç bu süreden fazlasını gösteremez, fazlası eklenmez. 0 sınırsız demek. Örneğin 720 yazarsan en fazla 12 saat olur.</li>
+</ul>
+<p>Değişiklikler <b>Kaydet</b>'e basınca geçerli olur.</p>
+</section>
+
+<section id="komutlar">
+<h2>5. Chat Komutları</h2>
+<p>Sisteme düşmeyen bağışları (Papara, IBAN, elden) girmek ya da elle süre eklemek için moderatörlerin Kick sohbetine yazdığı komutlar.</p>
+<ul>
+  <li><b>Kimler kullanabilir:</b> yayıncı, moderatörler ve “Ek izinli kişiler” listesindekiler. İstersen “VIP'ler de kullanabilsin” kutucuğuyla VIP'lere de izin verebilirsin. Normal bir izleyici yazarsa komut yok sayılır.</li>
+  <li>Komutların çalışması için <a href="#kick">Kick bağlantısının</a> yeşil olması gerekir.</li>
+  <li>Komut sohbete cevap yazmaz. Eklenen süre OBS'te ve panelde görünür; reddedilen komutlar Günlük'e yazılır.</li>
+</ul>
+<h3>Hazır gelen komutlar</h3>
+<table>
+  <tr><th>Sohbete yazılan</th><th>Sonuç</th></tr>
+  <tr><td><code>!donate 600</code></td><td>600 TL bağış gibi sayılır, süre kurala göre eklenir.</td></tr>
+  <tr><td><code>!donate 200 Ahmet</code></td><td>Bağış Ahmet adına kaydedilir, OBS'te “Son destek: Ahmet” çıkar. İsim yazılmazsa “Anonim” görünür; komutu yazan moderatör destekçi olarak gösterilmez.</td></tr>
+  <tr><td><code>!donate -600</code></td><td>600 TL'lik bağışı geri alır: süre ve toplam azalır.</td></tr>
+  <tr><td><code>!subtime 10m</code></td><td>Doğrudan 10 dakika ekler.</td></tr>
+  <tr><td><code>!subtime 1h30m</code></td><td>1,5 saat ekler.</td></tr>
+  <tr><td><code>!subtime -5m</code></td><td>5 dakika çıkarır.</td></tr>
+  <tr><td><code>!isim Yeni Ad</code></td><td>Son destekçinin adını değiştirir (küfürlü isimler için). Tek başına yazılırsa “Anonim” olur.</td></tr>
+</table>
+<p>Süre yazımı: <code>10m</code> dakika, <code>1h</code> saat, <code>45s</code> saniye. Türkçe de olur: <code>10dk</code>, <code>2sa</code>, <code>30sn</code>. Birim yazılmazsa dakika sayılır.<br>
+Tutar yazımı: <code>600</code>, <code>600tl</code>, <code>1.500</code>, <code>1500,50</code> hepsi olur.</p>
+<h3>Kendi komutunu oluşturmak</h3>
+<p><b>+ Komut ekle</b>'ye bas. Her komutun üç ayarı var:</p>
+<ul>
+  <li><b>Komut:</b> sohbete yazılacak kelime, örneğin <code>!papara</code>.</li>
+  <li><b>Ne ekler:</b> TL bağış, abone, Kicks ya da süre. TL, abone ve Kicks süre kurallarına göre hesaplanır.</li>
+  <li><b>Sabit miktar:</b> boş bırakırsan miktar komutla birlikte yazılır (<code>!donate 600</code>). Doldurursan komut tek başına o miktarı ekler.</li>
+</ul>
+<table>
+  <tr><th>Komut</th><th>Ne ekler</th><th>Sabit miktar</th><th>Kullanım</th></tr>
+  <tr><td><code>!papara</code></td><td>TL bağış</td><td>100</td><td><code>!papara Mehmet</code> → Mehmet'ten 100 TL</td></tr>
+  <tr><td><code>!sub</code></td><td>Abone</td><td>boş</td><td><code>!sub 3</code> → 3 abone</td></tr>
+  <tr><td><code>!bonus</code></td><td>Süre</td><td>15m</td><td><code>!bonus</code> → +15 dk</td></tr>
+</table>
+<p>Her satırın altında komutun ne yapacağı yazar. ✕ ile silinir. İşin bitince <b>Kaydet</b>'e bas. Tek seferde girilen süre ya da miktarda üst sınır yoktur.</p>
+</section>
+
+<section id="test">
+<h2>6. Test</h2>
+<p>Chat Komutları bölümünün altındaki düğmeler (1 abone, 10 hediye abone, 100 Kicks, 500 Kicks, 200 TL, 1000 TL) sayaca <b>gerçekten</b> süre ekler. OBS'teki görünümü ve kuralları denemek için kullan. “100 Kicks” kuralın altında kaldığı için süre eklememeli. Denemeler bitince <b>Sıfırla</b>'ya bas.</p>
+</section>
+
+<section id="kick">
+<h2>7. Kick Bağlantısı</h2>
+<p>Abonelikleri, hediye abonelikleri ve Kicks'i otomatik algılar. Kick şifresi gerekmez; bir kez yapman yeterli.</p>
+<ol>
+  <li>Kanal adını yaz ve <b>Kanal bilgisini aç</b>'a bas. Tarayıcıda karışık yazılarla dolu bir sayfa açılır. Bir doğrulama kutusu çıkarsa onu geç.</li>
+  <li>O sayfada <kbd>Ctrl</kbd>+<kbd>A</kbd>, sonra <kbd>Ctrl</kbd>+<kbd>C</kbd> yap.</li>
+  <li>Kopyaladığını paneldeki kutuya yapıştır ve <b>Kaydet ve Bağlan</b>'a bas. Nokta yeşil olunca tamam.</li>
+</ol>
+<p>Kick, programların kanal bilgisini doğrudan almasını engellediği için bu kopyala-yapıştır adımı gerekiyor. <b>Bağlantıyı kaldır</b>, başka bir kanala geçerken kullanılır. Yayın kapalıyken de bağlantı açık kalır; yayın başlayınca olaylar gelmeye başlar.</p>
+<div class="not">Kick'in kendi TL bağış sistemi yok. TL bağışlar <a href="#bagis">bağış siteleri</a> ya da <a href="#komutlar">chat komutları</a> ile gelir.</div>
+</section>
+
+<section id="obs">
+<h2>8. OBS Katmanı</h2>
+<h3>Sayacı yayına eklemek</h3>
+<ol>
+  <li>Paneldeki adresi <b>Kopyala</b> (ya da simgeye sağ tıkla → <b>OBS adresini kopyala</b>). Adres: <code>http://localhost:3737/overlay</code></li>
+  <li>OBS → Kaynaklar → <b>+</b> → <b>Tarayıcı</b> → URL kısmına yapıştır.</li>
+  <li>Genişlik <b>900</b>, Yükseklik <b>300</b> yap. Arka plan şeffaftır; sahnede istediğin yere taşı.</li>
+</ol>
+<p>Yayında şunlar görünür:</p>
+<ul>
+  <li>Süre eklenince “+10dk Ahmet” gibi bir yazı çıkar.</li>
+  <li>Altta son destekçinin adı yazar.</li>
+  <li>Sayaç duraklatılınca soluklaşır, süre bitince “SÜRE DOLDU!” çıkar.</li>
+</ul>
+<h3>Paneli OBS'in içine koymak (isteğe bağlı)</h3>
+<p>OBS üst menüsünde <b>Docks</b> → <b>Custom Browser Docks</b> (Türkçe arayüzde adı farklı olabilir). Ad: <b>Subathon</b>, URL: <code>http://localhost:3737</code> → <b>Apply</b>. Panel OBS penceresinin içinde durur, ayrı pencere açmana gerek kalmaz.</p>
+</section>
+
+<section id="gorunum">
+<h2>9. Katman Görünümü</h2>
+<p>OBS'teki sayacın görünüşünü ayarlar. Ayarlar beş karttadır: Katman görünümü (temalar, yazı ve renk), Efektler, Arka plan kutusu, Son destekçi yazısı ve Yayın saati. Kartın başlığına ya da sağdaki oka tıklayınca kart açılıp kapanır, hangilerinin açık olduğu hatırlanır; kartlar Düzeni değiştir ile taşınıp boyutlandırılabilir. Kapalı bir kartın başlığında içindeki ayarların kısa özeti yazar. Değiştirdikçe OBS'te ve paneldeki önizlemede hemen görünür ve kendiliğinden kaydedilir. Önizlemenin altındaki dört küçük kare önizlemenin arka planını değiştirir (dama, koyu, açık, renkli); sadece panelde görünür, OBS'i etkilemez.</p>
+<ul>
+  <li><b>Hazır temalar</b> renk, degrade, yazı tipi ve kutu stilini birlikte değiştirir. Okyanus, Gün batımı, Buz, Retro ve Zümrüt temaları degradelidir.</li>
+  <li><b>Degrade renk</b> açıksa rakamlar “Sayaç” rengi ile <b>İkinci renk</b> arasında geçişli boyanır. <b>Yön</b> geçişin açısını ayarlar (90° soldan sağa, 180° yukarıdan aşağı). Dış çizgi ve parlamayla birlikte kullanılabilir.</li>
+  <li><b>Yazı tipi</b> listesinde istediğin yoksa “Diğer (Google Fonts'tan)” seç ve <b>fonts.google.com</b>'daki adını yaz (örn. <i>Saira Stencil One</i>).</li>
+  <li><b>Sayı opaklığı</b> rakamların saydamlığını ayarlar (%100 = tam opak). Rakamlar varsayılan olarak keskin ve tam opaktır.</li>
+  <li><b>Parlama efekti</b> rakamların etrafına renkli bir hale ekler; açınca kenarlar biraz yumuşar. <b>Duraklatılınca rakamları soluklaştır</b> açıksa sayaç duraklatıldığında rakamlar yarı saydam görünür. İkisi de varsayılan olarak kapalıdır.</li>
+  <li><b>Dış çizgi</b> rakamların etrafına renkli bir kontur çizer; rengini ve kalınlığını (1–12 px) yanından seçersin. Açık renkli sahnelerde okunurluğu artırır, parlamayla birlikte de kullanılabilir. Varsayılan olarak kapalıdır.</li>
+</ul>
+<p><b>Arka plan kutusu</b> açıksa altı stilden biri seçilir: <b>Klasik</b> (ince renkli kenarlı koyu kutu), <b>Yuvarlak</b> (kenarsız, yuvarlak köşeli), <b>Cam</b> (yarı saydam buzlu cam), <b>Şerit</b> (sağda sayaç renginde şerit, sola doğru silinen arka plan), <b>Neon</b> (parlayan renkli çerçeve), <b>Alt çizgi</b> (kutu yok, altta sayaç renginde çizgi).</p>
+<p><b>Yayın saati</b> sayacın yanında kaçıncı saatte olunduğunu yazar: sayaç toplam 7 sa 10 dk çalıştıysa “8. SAAT”. Ayrı bir ileri akan saat göstermez, sadece saat numarasını gösterir. Yazıyı değiştirebilirsin; <code>{n}</code> yerine saat numarası gelir (örn. <code>{n}. SAAT</code>, <code>SAAT {n}</code>). Rengi, sayacın üstünde mi altında mı duracağı, boyutu ve yatay/dikey kaydırması son destekçi yazısındaki gibi ayarlanır. Süre sadece sayaç çalışırken ilerler; duraklatınca durur, <b>Sıfırla</b> ile sıfırlanır. Pano'daki Sayaç kartında “Yayın süresi” yazar; yanlışsa (örneğin sayacı yayının ortasında kurduysan) <b>Düzelt</b>'e basıp saat ve dakikayı gir.</p>
+<p><b>Son destekçi yazısı</b> için ayrıca: sayacın altında mı üstünde mi duracağı, boyutu ve yatay/dikey kaydırma. Yazı OBS'teki kaynağın dışına taşarsa kaynağın genişlik ya da yüksekliğini büyüt. <b>Yerini sıfırla</b> ilk haline döndürür.</p>
+</section>
+
+<section id="bagis">
+<h2>10. Bağış Siteleri (Bynogame vb.)</h2>
+<p>Bynogame bağışlarını otomatik saymak için. Bynogame bağışları <b>Streamlabs</b> ya da <b>StreamElements</b>'e iletir; sayaç da oradan yakalar. Hangisini kullanıyorsan onun anahtarını gir:</p>
+<table>
+  <tr><th>Streamlabs</th><td>streamlabs.com → Ayarlar → <b>API Settings</b> → <b>API Tokens</b> → “Your Socket API Token” → kopyala</td></tr>
+  <tr><th>StreamElements</th><td>streamelements.com → sağ üstte profil resmi → kanal adı → <b>Show secrets</b> → “JWT Token” → kopyala</td></tr>
+</table>
+<ol>
+  <li>Anahtarı ilgili kutuya yapıştır ve <b>Kaydet</b>'e bas.</li>
+  <li>Nokta yeşil olunca tamam. Kırmızı olursa anahtar yanlış kopyalanmıştır.</li>
+  <li>Bynogame'de bildirim servisi olarak aynı servisin seçili olması gerekir. Bağış uyarıları ekranında zaten çıkıyorsa seçilidir.</li>
+</ol>
+<ul>
+  <li><b>TL dışı bağışlar:</b> USD ya da EUR kuru girersen o bağışlar TL'ye çevrilip sayılır. Kur 0 kalırsa sayılmaz, sadece Günlük'e yazılır.</li>
+  <li>Anahtarlar sadece bu bilgisayarda saklanır; kimseyle paylaşma.</li>
+  <li>Streamlabs ya da StreamElements'teki test bağışları da sayaca süre ekleyebilir. Denedikten sonra <b>Sıfırla</b>'ya bas.</li>
+</ul>
+</section>
+
+<section id="webhook">
+<h2>11. Dış Bağış Sistemleri (isteğe bağlı)</h2>
+<p>Çoğu kişinin buna ihtiyacı olmaz. Aynı bilgisayardaki Streamer.bot gibi programların süre ekleyebilmesi için bir adres. İnternetteki bir site bu adrese ulaşamaz, sadece bu bilgisayardan çalışır. <b>Yeni anahtar oluştur</b>'a basarsan eski adres çalışmayı bırakır.</p>
+</section>
+
+<section id="gecmis">
+<h2>12. Son Eklenenler ve Günlük</h2>
+<p><b>Son Eklenenler</b> son 30 olayı gösterir: kim, ne kadar, kaç dakika ve nereden geldiği (chat komutu, Streamlabs, test…). Gri “süre eklemedi” yazanlar kuralın altında kalanlardır; üstüne gelince sebebi görünür.</p>
+<p><b>Günlük</b> arka planda olanların kaydıdır: bağlantılar, gelen her olay, reddedilen komutlar. Bir şey beklediğin gibi çalışmazsa önce buraya bak.</p>
+</section>
+
+<section id="akis">
+<h2>13. Örnek yayın akışı</h2>
+<ol>
+  <li>Yayından önce programı aç. Kick noktası yeşil mi bak; Streamlabs ya da StreamElements kullanıyorsan onun noktası da yeşil olmalı.</li>
+  <li>Kuralları ve başlangıç süresini ayarla, sonra <b>Sıfırla</b>'ya bas.</li>
+  <li>Bir test düğmesiyle OBS'teki sayacı dene, ardından tekrar <b>Sıfırla</b>'ya bas.</li>
+  <li>Yayın başlayınca <b>Başlat</b>'a bas.</li>
+  <li>Yayın boyunca abonelik, Kicks ve Bynogame bağışları otomatik eklenir. Papara ya da IBAN bağışlarını moderatörler <code>!donate</code> ile girer.</li>
+  <li>Ara verirken <b>Duraklat</b>'a bas. Yayın bitince simgeye sağ tıklayıp <b>Kapat</b>'ı seç.</li>
+</ol>
+</section>
+
+<section id="sorun">
+<h2>14. Sorun olursa</h2>
+<dl>
+  <dt>“Bilgisayarınız korundu” uyarısı çıkıyor</dt>
+  <dd><b>Ek bilgi</b> → <b>Yine de çalıştır</b>. Program imzasız olduğu için çıkar.</dd>
+  <dt>Kurulum “yapılamadı” diyor</dt>
+  <dd>Program açıksa simgeden <b>Kapat</b> deyip kurulumu tekrar çalıştır. Antivirüs engelliyorsa zip sürümünü kullan.</dd>
+  <dt>“Uygulama dosyaları bulunamadı” diyor</dt>
+  <dd>Zip sürümünü zip'in içinden çalıştırıyorsun. Önce zip'e sağ tıklayıp <b>Tümünü ayıkla</b> de, çıkan klasördeki uygulamayı aç.</dd>
+  <dt>“Sayaç zaten açık görünüyor” diyor</dt>
+  <dd>Baslat.bat ile açılmış siyah bir pencere açık kalmış. Onu kapatıp uygulamayı yeniden aç.</dd>
+  <dt>Uygulama hiç açılmıyor ya da antivirüs siliyor</dt>
+  <dd>“uygulama” klasöründeki <b>Baslat.bat</b> ile de çalışır. Bu yöntemde siyah bir pencere açılır; yayın boyunca o pencere açık kalmalı.</dd>
+  <dt>Kick noktası yeşil olmuyor</dt>
+  <dd>Kanal bilgisini yeniden kopyala-yapıştır; sayfanın tamamını kopyaladığından emin ol. İnternet bağlantını kontrol et ve Günlük'e bak.</dd>
+  <dt>Abone ya da Kicks geldi ama süre eklenmedi</dt>
+  <dd>Son Eklenenler'e ve Günlük'e bak. “… altı süre eklemez” yazıyorsa miktar kuralın altındadır. “kural kapalı” yazıyorsa Süre Kuralları'ndan kuralı aç. Hiçbir şey yazmıyorsa ya da “tanınmayan olay” yazıyorsa Günlük'ün ekran görüntüsünü gönder.</dd>
+  <dt>Bynogame bağışı süre eklemedi</dt>
+  <dd>Bağış Siteleri'ndeki nokta yeşil mi? Bynogame'de bildirim servisi olarak aynı servis seçili mi? Bağış TL dışında bir para birimiyle geldiyse Günlük'te yazar; o para biriminin kurunu girmen gerekir.</dd>
+  <dt>Moderatörün komutu çalışmadı</dt>
+  <dd>Kick noktası yeşil mi, komutun adı doğru mu bak. Günlük'te “yetkisi olmadığı için yok sayıldı” yazıyorsa o kişiyi “Ek izinli kişiler”e ekle.</dd>
+  <dt>OBS'te sayaç görünmüyor</dt>
+  <dd>Program açık mı (saatin yanındaki simge)? Adres <code>http://localhost:3737/overlay</code> mu? OBS'te kaynağın özelliklerinden sayfayı yenile.</dd>
+  <dt>Sorun bildirmek</dt>
+  <dd>Simgeye sağ tıkla → <b>Günlük dosyasını aç</b>, içindeki yazıyı gönder. Ya da paneldeki Günlük bölümünün ekran görüntüsünü al.</dd>
+</dl>
+</section>
+
+<footer>Panel: <code>http://localhost:3737</code> · OBS katmanı: <code>http://localhost:3737/overlay</code> · Bu rehbere paneldeki “Rehber” bağlantısından da ulaşabilirsin.</footer>
+</div>
+</body>
+</html>

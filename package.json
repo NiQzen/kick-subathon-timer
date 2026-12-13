@@ -1,0 +1,13 @@
+{
+  "name": "kick-subathon-timer",
+  "version": "1.0.0",
+  "description": "Kick bağış, Kicks ve aboneliklerle otomatik süre eklenen subathon sayacı (OBS katmanı ile)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

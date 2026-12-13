@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Subathon Sayaç</title>
+<link rel="icon" href="data:,">
+<link id="font" rel="stylesheet" href="">
+<style>
+  html, body { margin: 0; background: transparent; overflow: hidden; }
+  /* Sağa yaslı: süre uzayınca sağ kenar yerinde kalır, sayaç sola doğru büyür */
+  body { display: flex; align-items: center; justify-content: flex-end; height: 100vh; font-family: var(--font), 'Segoe UI', sans-serif; }
+  #kap { position: relative; display: flex; flex-direction: column; flex-shrink: 0; align-items: flex-end; text-align: right; padding: .25em .6em; border-radius: .25em; }
+  #kap.kutu { background: rgba(10, 12, 14, .72); border: .04em solid color-mix(in srgb, var(--renk) 55%, transparent); box-shadow: 0 0 .4em color-mix(in srgb, var(--renk) 25%, transparent); }
+  /* Kutu stilleri (panelde "Kutu stili"): klasik yukarıdaki; diğerleri onu ezer */
+  #kap.kutu.st-yuvarlak { border: 0; border-radius: .5em; background: rgba(10, 12, 14, .8); box-shadow: 0 .06em .3em rgba(0,0,0,.45); }
+  #kap.kutu.st-cam { border: .03em solid rgba(255,255,255,.28); border-radius: .35em; backdrop-filter: blur(12px);
+                     background: linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.05));
+                     box-shadow: inset 0 .02em 0 rgba(255,255,255,.3), 0 .08em .35em rgba(0,0,0,.35); }
+  #kap.kutu.st-serit { border: 0; border-right: .07em solid var(--renk); border-radius: 0;
+                       background: linear-gradient(90deg, rgba(10,12,14,0), rgba(10,12,14,.85) 35%); box-shadow: none; padding-left: 1.4em; }
+  #kap.kutu.st-neon { border: .045em solid var(--renk); border-radius: .3em; background: rgba(5, 6, 8, .78);
+                      box-shadow: 0 0 .22em var(--renk), inset 0 0 .22em color-mix(in srgb, var(--renk) 55%, transparent); }
+  #kap.kutu.st-alt { border: 0; border-bottom: .06em solid var(--renk); border-radius: 0; background: none; box-shadow: 0 .05em .12em -.06em var(--renk); }
+  #baslik { color: var(--baslikRenk); font-size: .32em; letter-spacing: .18em; line-height: 1.1; text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+  /* Varsayılan: keskin, tam opak rakamlar; sadece okunurluk için ince koyu gölge */
+  /* Titremesiz sayaç: her karakter sabit genişlikte bir hücrede (genişlik seçili fonttan ölçülür).
+     Çoğu yazı tipinde rakamlar farklı genişlikte olduğu için (1 dar, 0 geniş) saniye değiştikçe yazı sağa sola oynuyordu. */
+  #saat { position: relative; display: flex; justify-content: flex-end; white-space: nowrap; color: var(--renk); font-size: 1em; line-height: 1; letter-spacing: 0; opacity: var(--saatOpak, 1);
+          text-shadow: var(--cizgiG, 0 0 0 transparent), 0 2px 5px rgba(0,0,0,.55); -webkit-font-smoothing: antialiased; transition: transform .2s; transform-origin: right center; }
+  /* İsteğe bağlı parlama efekti (panelde "Parlama efekti") */
+  /* Dış çizgi (--cizgiG) gölgelerle çizilir: parlamayla birlikte de çalışır, OBS'in eski Chromium'unda da görünür */
+  body.parlama #saat { text-shadow: var(--cizgiG, 0 0 0 transparent), 0 0 .12em color-mix(in srgb, var(--renk) 60%, transparent), 0 3px 10px rgba(0,0,0,.8); }
+  /* Degrade: üstteki kopya (::after) renk geçişiyle boyanır; alttaki asıl yazı çizgi/parlama gölgelerini taşır */
+  #saat .h { position: relative; display: inline-block; text-align: center; flex: none; width: var(--rakamW, .62em); }
+  #saat .h.ayrac { width: var(--ayracW, .3em); }
+  #olcer { position: absolute; visibility: hidden; white-space: pre; left: 0; top: 0; pointer-events: none; }
+  /* Degrade: her hücrenin üstündeki kopya (::after) renk geçişiyle boyanır; geçiş bütün sayaç boyunca tek parça görünsün diye
+     her hücrede arka plan, sayacın toplam genişliği kadar büyütülüp hücrenin konumu kadar kaydırılır. Alttaki asıl yazı çizgi/parlama gölgelerini taşır. */
+  body.degrade #saat .h::after { content: attr(data-c); position: absolute; inset: 0; text-align: center; pointer-events: none; text-shadow: none;
+                                 background: linear-gradient(var(--dAci, 90deg), var(--renk), var(--renk2)); background-size: var(--W, 5em) 100%;
+                                 background-position: calc(var(--x, 0em) * -1) 0; -webkit-background-clip: text; background-clip: text; color: transparent; }
+  /* Yayın saati ("8. SAAT"): yeri, boyutu ve kaydırması panelden */
+  #ys { color: var(--ysRenk, #fff); font-size: .22em; letter-spacing: .14em; line-height: 1.15; margin: .15em 0; white-space: nowrap;
+        text-shadow: 0 2px 6px rgba(0,0,0,.8); order: -2; }
+  #ys.alt { order: 11; }
+  #saat.vur { transform: scale(1.06); }
+  /* Duraklatılınca soluklaşma panelden kapatılabilir ("Duraklatılınca soluklaştır") */
+  body.soluk #saat.durdu { opacity: calc(var(--saatOpak, 1) * .55); }
+  /* Son destekçi: yeri (order), boyutu ve kaydırması panelden ayarlanır */
+  #alt { color: #fff; font-size: .2em; margin: .25em 0; min-height: 1.2em; opacity: .9; text-shadow: 0 2px 6px rgba(0,0,0,.8);
+         font-family: 'Segoe UI', sans-serif; white-space: nowrap; order: 10; }
+  #alt.ust { order: -1; }
+  #alt b { color: var(--renk); }
+  /* "+10dk" yazısı: sayacın üst kenarının ortasından çıkıp yukarı süzülür, rakamların üstüne binmez (konumu JS verir) */
+  .eklenen { position: absolute; left: 50%; top: 50%; white-space: nowrap; pointer-events: none; transform-origin: center bottom; text-align: center; z-index: 2;
+             color: var(--renk); font-size: .44em; font-weight: bold;
+             /* Koyu kontur: rakamların üstünden geçerken de okunsun */
+             text-shadow: .05em 0 0 #000, -.05em 0 0 #000, 0 .05em 0 #000, 0 -.05em 0 #000, .035em .035em 0 #000, -.035em .035em 0 #000, .035em -.035em 0 #000, -.035em -.035em 0 #000, 0 0 .4em rgba(0,0,0,.8);
+             animation: yuksel 2.6s ease-out forwards; }
+  .eklenen small { display: block; font-size: .45em; color: #fff; font-family: 'Segoe UI', sans-serif; font-weight: 600; }
+  @keyframes yuksel { 0% { opacity: 0; transform: translate(-50%, -100%) scale(.7); } 12% { opacity: 1; transform: translate(-50%, -100%) scale(1.1); }
+                      25% { transform: translate(-50%, -105%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -135%) scale(1); } }
+  #bitti { display: none; color: #ff4d4d; font-size: .35em; letter-spacing: .1em; }
+</style>
+</head>
+<body>
+<div id="kap">
+  <div id="ys"></div>
+  <div id="baslik"></div>
+  <div id="saat"><span id="olcer"></span></div>
+  <div id="bitti">SÜRE DOLDU!</div>
+  <div id="alt"></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const ONIZLEME = new URLSearchParams(location.search).has('onizleme'); // paneldeki önizleme: örnek destekçi göster
+let d = null, fark = 0, sonFont = '', zaman = null;
+const TUR = { bagis: 'TL', abone: 'abone', kicks: 'Kicks' };
+
+function bicim(ms) {
+  const s = Math.max(0, Math.ceil(ms / 1000));
+  const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), sn = s % 60;
+  return [h, m, sn].map(x => String(x).padStart(2, '0')).join(':');
+}
+function kisaSure(ms) {
+  const s = Math.round(Math.abs(ms) / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), sn = s % 60;
+  return (ms < 0 ? '-' : '+') + (h ? h + 's ' : '') + (m ? m + 'dk ' : '') + (sn && !h ? sn + 'sn' : '').trim();
+}
+function kalan() {
+  if (!d) return 0;
+  return d.calisiyor ? d.bitis - (Date.now() + fark) : d.kalan;
+}
+function gorunumUygula(g) {
+  const r = document.documentElement.style;
+  r.setProperty('--renk', g.renk); r.setProperty('--baslikRenk', g.baslikRenk);
+  r.setProperty('--font', `'${g.yaziTipi}'`);
+  r.setProperty('--saatOpak', Math.min(100, Math.max(10, Number(g.saatOpaklik) || 100)) / 100);
+  document.body.classList.toggle('soluk', g.durdukSoluk === true);
+  document.body.classList.toggle('parlama', g.parlama === true);
+  document.body.classList.toggle('degrade', g.degrade === true);
+  r.setProperty('--renk2', g.renk2 || g.renk); r.setProperty('--dAci', (Number(g.degradeAci) || 0) + 'deg');
+  const ys = $('ys');
+  ys.style.display = g.yayinSaati ? '' : 'none';
+  ys.classList.toggle('alt', g.ysKonum === 'alt');
+  ys.style.fontSize = (0.22 * (Number(g.ysBoyut) || 100) / 100) + 'em';
+  ys.style.transform = `translate(${Number(g.ysX) || 0}px, ${Number(g.ysY) || 0}px)`;
+  r.setProperty('--ysRenk', g.ysRenk || '#fff');
+  ysSablon = g.ysYazi || '{n}. SAAT'; sonYs = '';
+  requestAnimationFrame(olc); // font zaten yüklüyse "loadingdone" gelmez: değişince hemen ölç
+  // Dış çizgi: 24 yönde keskin gölge = harflerin dışında düzgün bir kontur
+  if (g.cizgi === true) {
+    const k = Math.min(12, Math.max(1, Number(g.cizgiKalinlik) || 3)), renk = g.cizgiRenk || '#000';
+    const g24 = [];
+    for (let i = 0; i < 24; i++) { const a = i * Math.PI / 12; g24.push(`${(Math.cos(a) * k).toFixed(2)}px ${(Math.sin(a) * k).toFixed(2)}px 0 ${renk}`); }
+    r.setProperty('--cizgiG', g24.join(', '));
+  } else r.removeProperty('--cizgiG');
+  document.body.style.fontSize = g.boyut + 'px';
+  $('baslik').textContent = g.baslik || '';
+  $('baslik').style.display = g.baslik ? '' : 'none';
+  $('kap').classList.toggle('kutu', !!g.kutu);
+  $('kap').className = $('kap').className.replace(/\bst-\S+/g, '').trim() + (g.kutuStil && g.kutuStil !== 'klasik' ? ' st-' + g.kutuStil : '');
+  const alt = $('alt');
+  alt.style.display = g.sonDestekci ? '' : 'none';
+  alt.classList.toggle('ust', g.sonKonum === 'ust');
+  alt.style.fontSize = (0.2 * (Number(g.sonBoyut) || 100) / 100) + 'em';
+  alt.style.transform = `translate(${Number(g.sonX) || 0}px, ${Number(g.sonY) || 0}px)`;
+  if (g.yaziTipi !== sonFont) {
+    sonFont = g.yaziTipi;
+    $('font').href = 'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(g.yaziTipi) + ':wght@400;700&display=swap';
+    if (document.fonts) document.fonts.load(`1em '${g.yaziTipi}'`, '0123456789:').then(olc, () => {});
+  }
+}
+
+// Ekran sadece gösterilen saniye değişince güncellenir ve bir sonraki değişim anına zamanlanır.
+// (Eskiden her karede yeniden çiziliyordu; OBS'te uzun süre açık kalınca takılmaya yol açıyordu.)
+let sonYazi = '', sonDurum = '', ysSablon = '{n}. SAAT', sonYs = '';
+// Seçili fontta en geniş rakamı ve iki noktayı ölç; hücre genişlikleri bunlara göre sabitlenir (em cinsinden, boyut değişse de geçerli)
+let rakamW = 0, ayracW = 0;
+function olc() {
+  // Genişlikler yazı tipinin kendisinden (canvas) ölçülür: sayfa gizliyken de (panelde başka sekmedeyken, OBS'te sahne
+  // görünmezken) doğru çıkar. Eskiden ekrandaki yerleşimden ölçülüyordu; gizliyken 0 çıkıp rakamlar üst üste biniyordu.
+  const cs = getComputedStyle($('saat'));
+  let enGenis = 0, iki = 0;
+  try {
+    const ctx = (olc.tuval || (olc.tuval = document.createElement('canvas'))).getContext('2d');
+    ctx.font = `${cs.fontStyle} ${cs.fontWeight} 100px ${cs.fontFamily}`;
+    for (const c of '0123456789') enGenis = Math.max(enGenis, ctx.measureText(c).width);
+    iki = ctx.measureText(':').width;
+    enGenis /= 100; iki /= 100; // em cinsinden
+  } catch {}
+  // Canvas yoksa yerleşimden ölç (sayfa görünürken)
+  if (!(enGenis > 0)) {
+    const o = $('olcer'), fs = parseFloat(cs.fontSize) || 100;
+    for (const c of '0123456789') { o.textContent = c; enGenis = Math.max(enGenis, o.getBoundingClientRect().width / fs); }
+    o.textContent = ':'; iki = o.getBoundingClientRect().width / fs; o.textContent = '';
+  }
+  // Ölçülemediyse (0) hiçbir şeyi değiştirme: CSS'teki güvenli varsayılan genişlikler kalır, sonra tekrar denenir
+  if (!(enGenis > 0.2) || !(iki > 0.05)) return;
+  // Hafif boşluk: rakamlar birbirine yapışmasın (eskiden letter-spacing .02em idi)
+  const yeniR = enGenis + .03, yeniA = iki + .03;
+  if (Math.abs(yeniR - rakamW) < 1e-4 && Math.abs(yeniA - ayracW) < 1e-4) return;
+  rakamW = yeniR; ayracW = yeniA;
+  const st = $('saat').style;
+  st.setProperty('--rakamW', rakamW.toFixed(4) + 'em'); st.setProperty('--ayracW', ayracW.toFixed(4) + 'em');
+  hucreKonumlari();
+}
+// Degrade için: her hücrenin soldan konumu ve toplam genişlik
+function hucreKonumlari() {
+  let x = 0;
+  const r = rakamW || .62, a = ayracW || .3; // ölçülmediyse CSS'teki varsayılanlar
+  for (const h of $('saat').querySelectorAll('.h')) { h.style.setProperty('--x', x.toFixed(4) + 'em'); x += h.classList.contains('ayrac') ? a : r; }
+  $('saat').style.setProperty('--W', x.toFixed(4) + 'em');
+}
+// Yazıyı hücrelere yaz: sadece değişen hücrenin içeriği güncellenir (hücre sayısı değişmedikçe yapı aynı kalır)
+function saatYaz(yazi) {
+  const s = $('saat'), hucreler = s.querySelectorAll('.h');
+  if (hucreler.length !== yazi.length) {
+    s.querySelectorAll('.h').forEach(h => h.remove());
+    for (const c of yazi) { const h = document.createElement('span'); h.className = 'h' + (/\d/.test(c) ? '' : ' ayrac'); s.appendChild(h); }
+    hucreKonumlari();
+  }
+  const yeni = s.querySelectorAll('.h');
+  [...yazi].forEach((c, i) => { const h = yeni[i]; if (h.textContent !== c) { h.textContent = c; h.dataset.c = c; h.classList.toggle('ayrac', !/\d/.test(c)); } });
+}
+// Font yüklenince/değişince yeniden ölç (Google Fonts geç gelebilir)
+if (document.fonts) { document.fonts.addEventListener('loadingdone', olc); document.fonts.ready.then(olc); }
+// Sayfa görünür olunca ya da boyutu değişince de yeniden ölç (gizliyken açılan önizleme/OBS kaynağı için ek güvence)
+document.addEventListener('visibilitychange', olc);
+if (window.ResizeObserver) new ResizeObserver(() => olc()).observe(document.documentElement);
+$('font').addEventListener('load', () => { olc(); setTimeout(olc, 300); });
+// Kaçıncı saatte olunduğu: 7 sa 10 dk geçtiyse "8. SAAT"
+function ysYaz() {
+  if (!d) return;
+  const gecen = (d.gecen || 0) + (d.calisiyor ? Date.now() + fark - d.simdi : 0);
+  const n = Math.floor(Math.max(0, gecen) / 3600000) + 1;
+  const yazi = ysSablon.replace(/\{n\}/g, n);
+  if (yazi !== sonYs) { $('ys').textContent = yazi; sonYs = yazi; }
+}
+function ciz() {
+  clearTimeout(zaman);
+  const ms = kalan();
+  const yazi = bicim(ms);
+  if (yazi !== sonYazi) { saatYaz(yazi); sonYazi = yazi; }
+  ysYaz();
+  const durum = !d ? '' : d.bitti ? 'bitti' : d.calisiyor ? 'calisiyor' : 'durdu';
+  if (durum !== sonDurum) {
+    $('saat').classList.toggle('durdu', durum === 'durdu');
+    $('bitti').style.display = durum === 'bitti' ? 'block' : 'none';
+    sonDurum = durum;
+  }
+  // Çalışıyorsa bir sonraki saniye değişimine kadar bekle, değilse yarım saniyede bir bak
+  const bekle = d && d.calisiyor && ms > 0 ? (ms % 1000 || 1000) + 15 : 500;
+  zaman = setTimeout(ciz, bekle);
+}
+function eklendiGoster(e) {
+  if (!d?.gorunum?.animasyon || !e.ms) return;
+  const el = document.createElement('div');
+  el.className = 'eklenen';
+  const kim = e.kullanici ? e.kullanici + (e.miktar && TUR[e.tur] ? ` · ${e.miktar} ${TUR[e.tur]}` : '') : '';
+  el.textContent = kisaSure(e.ms);
+  if (kim) { const s = document.createElement('small'); s.textContent = kim; el.appendChild(s); }
+  // Sayacın üst kenarının ortası (#kap içindeki konumu): yazının alt kenarı buraya oturur, oradan yukarı çıkar
+  const s = $('saat');
+  el.style.left = (s.offsetLeft + s.offsetWidth / 2) + 'px';
+  el.style.top = s.offsetTop + 'px';
+  $('kap').appendChild(el);
+  setTimeout(() => el.remove(), 2700);
+  $('saat').classList.add('vur'); setTimeout(() => $('saat').classList.remove('vur'), 200);
+}
+function altYaz() {
+  const s = d?.sonDestekci || (ONIZLEME ? { kullanici: 'Örnek İsim', miktar: 200, tur: 'bagis' } : null);
+  const alt = $('alt');
+  if (!s) { alt.textContent = ''; return; }
+  alt.textContent = 'Son destek: ';
+  const b = document.createElement('b'); b.textContent = s.kullanici;
+  alt.append(b, ` (${s.miktar} ${TUR[s.tur] || ''})`);
+}
+
+let ilkSurum = null;
+function baglan() {
+  const es = new EventSource('/api/akis');
+  es.onmessage = m => {
+    const v = JSON.parse(m.data);
+    // Katman dosyası güncellendiyse sayfayı yenile (OBS'te elle yenilemeye gerek kalmasın)
+    if (v.type === 'durum' && v.katmanSurum) { if (ilkSurum == null) ilkSurum = v.katmanSurum; else if (v.katmanSurum !== ilkSurum) return location.reload(); }
+    if (v.type === 'durum') { d = v; fark = v.simdi - Date.now(); gorunumUygula(v.gorunum); altYaz(); ciz(); }
+    else if (v.type === 'eklendi') eklendiGoster(v);
+  };
+  es.onerror = () => { es.close(); setTimeout(baglan, 2000); };
+}
+baglan();
+ciz();
+</script>
+</body>
+</html>

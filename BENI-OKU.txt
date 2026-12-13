@@ -1,0 +1,73 @@
+KICK SUBATHON TIMER
+===================
+
+Ayrıntılı anlatım: KULLANIM-REHBERI.html dosyasına çift tıkla.
+(Program açıkken paneldeki sağ üst "Rehber" bağlantısından da açılır.)
+
+Kurulum programıyla (KickSubathonTimer-Kurulum.exe) yüklediysen aşağıdaki
+1-2. adımlara gerek yok; program Başlat menüsünde ve masaüstünde.
+
+1) Zip'e sağ tıkla > "Tümünü ayıkla". (Zip'in içinden çalıştırma.)
+2) Çıkan klasördeki "KickSubathonTimer" uygulamasına çift tıkla.
+   Windows "Bilgisayarınız korundu" derse: "Ek bilgi" > "Yine de çalıştır".
+3) Kontrol paneli kendi penceresinde açılır. Siyah pencere yok.
+   Saatin yanında yeşil kronometre simgesi çıkar: sayaç çalışıyor demektir.
+   - Paneli küçültünce (—) görev çubuğundan kalkar, saatin yanına gizlenir.
+   - Paneli ✕ ile kapatınca "tamamen kapatılsın mı?" diye sorar;
+     "Hayır" dersen sayaç arka planda çalışmaya devam eder.
+   - Paneli tekrar açmak için simgeye tıkla ya da uygulamayı yeniden aç.
+   - Simgenin üstüne gelince kalan süre görünür.
+   - Tamamen kapatmak için simgeye sağ tıkla > Kapat.
+   - Simgeye sağ tıkla > "Masaüstüne kısayol ekle" ile masaüstüne simge koyabilirsin.
+
+SÜRE KURALLARI
+- Varsayılan: 200 TL = 10 dk, 1 abone = 10 dk, 500 Kicks = 10 dk.
+- Kuraldaki miktarın altında gelenler süre eklemez (100 Kicks, 150 TL gibi).
+- İstersen panelde "Tam katlar" ya da "Orantılı" seçebilirsin; altında örnekleri yazıyor.
+
+KICK BAĞLANTISI
+- Panelde kanal adını yaz, "Kanal bilgisini aç" düğmesine bas.
+- Açılan sayfada Ctrl+A, Ctrl+C. Panele yapıştır, "Kaydet ve Bağlan".
+- Sağ üstteki nokta yeşil olunca tamam.
+
+BYNOGAME / BAĞIŞLAR
+- Bynogame bağışları Streamlabs veya StreamElements üzerinden gelir.
+- Panelde "Bağış Siteleri" bölümüne kullandığın servisin anahtarını yapıştır:
+  Streamlabs: Ayarlar > API Settings > API Tokens > "Your Socket API Token"
+  StreamElements: profil resmi > kanal adı > Show secrets > "JWT Token"
+- Nokta yeşil olunca tamam. Bağış gelince süre otomatik eklenir.
+
+CHAT KOMUTU
+- Yayıncı veya moderatör sohbete yazar:
+  !donate 600       → 600 TL bağış sayılır, süre kurala göre eklenir
+  !donate 200 Ahmet → Ahmet'ten 200 TL olarak kaydedilir
+                      (isim yazılmazsa OBS'te "Anonim" görünür)
+  !donate -600      → 600 TL'lik bağışı geri alır (süre azalır)
+  !subtime 10m    → 10 dakika ekler
+  !subtime 1h30m  → 1,5 saat ekler
+  !subtime -5m    → 5 dakika çıkarır
+  !isim Yeni Ad   → son destekçinin adını değiştirir (küfürlü isimler için)
+- Normal izleyiciler kullanamaz.
+- Komutları kendin oluşturabilirsin: panelde "Chat Komutları" > "+ Komut ekle".
+  Örnek: !papara, "TL bağış", sabit 100 → !papara yazınca 100 TL sayılır.
+
+OBS
+- Kaynaklar > + > Tarayıcı
+- URL: http://localhost:3737/overlay   (simgeye sağ tıkla > "OBS adresini kopyala")
+- Genişlik 900, Yükseklik 300
+
+PANELİ OBS'İN İÇİNE KOYMAK (isteğe bağlı)
+- OBS üst menü > Docks > Custom Browser Docks (Türkçe arayüzde adı farklı olabilir)
+- Ad: Subathon   URL: http://localhost:3737   > Apply
+- Panel OBS'in içinde bir pencere olarak durur.
+
+TEST
+- Paneldeki "Test" düğmeleri sayaca gerçekten süre ekler.
+- Test bitince "Sıfırla" ile temizle.
+- Gerçek bir abone / Kicks geldiğinde süre eklenmezse,
+  paneldeki "Günlük" kısmının ekran görüntüsünü alıp gönder.
+
+SORUN OLURSA
+- Simgeye sağ tıkla > "Günlük dosyasını aç", içindeki yazıyı gönder.
+- Uygulama hiç açılmazsa (antivirüs engellerse): "uygulama" klasöründeki
+  Baslat.bat ile de çalışır (siyah pencereli eski yöntem).
